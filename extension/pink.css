@@ -1,0 +1,490 @@
+@media (forced-colors: none) {
+  html[data-pink-noise-theme],
+  html[data-pink-noise-theme] .ym-dark-theme {
+    color-scheme: dark;
+    --pn-back: color-mix(in srgb,var(--ya-tone,#ff94be) 4%,#09090e);
+    --pn-content: color-mix(in srgb,var(--ya-tone,#ff94be) 7%,#0d0d11);
+    --pn-player: rgba(36, 22, 33, 0.88);
+    --pn-nav: rgba(20, 12, 19, 0.72);
+    --pn-popover: #2a1a26;
+    --pn-accent: var(--ya-tone,#ff94be);
+    --pn-hover: color-mix(in srgb,var(--ya-tone,#ff94be),white 25%);
+    --pn-pressed: #f06ba1;
+    --pn-ink: #2c0d1e;
+    --pn-accent-text: var(--ya-tone,#ffb4d2);
+    --pn-current: color-mix(in srgb,var(--ya-tone,#ff9fc5) 16%, transparent);
+    --pn-track-hover: color-mix(in srgb,var(--ya-tone,#ff9fc5) 8%, transparent);
+    --pn-rule: color-mix(in srgb,var(--ya-tone,#ff9fc5) 14%, transparent);
+    --pn-scrim:
+      radial-gradient(ellipse at 76% 8%, color-mix(in srgb,var(--ya-tone,#ff9fc5) 22%, transparent), transparent 58%),
+      radial-gradient(ellipse at 10% 88%, rgba(186, 70, 126, 0.18), transparent 56%),
+      linear-gradient(180deg, rgba(16, 9, 15, 0.56), rgba(16, 9, 15, 0.42) 48%, rgba(15, 8, 14, 0.90));
+    --pn-wave-scrim:
+      radial-gradient(ellipse at 72% 40%, color-mix(in srgb,var(--ya-tone,#ff9fc5) 24%, transparent), transparent 62%),
+      linear-gradient(90deg, rgba(16, 9, 15, 0.66), rgba(16, 9, 15, 0.58) 32%, rgba(16, 9, 15, 0.34) 76%, rgba(16, 9, 15, 0.42)),
+      linear-gradient(180deg, rgba(16, 9, 15, 0.32), transparent 40%, rgba(16, 9, 15, 0.54));
+    --pn-backdrop:
+      radial-gradient(ellipse at 74% 8%, color-mix(in srgb,var(--ya-tone,#ff9fc5) 22%, transparent), transparent 58%),
+      radial-gradient(ellipse at 8% 84%, rgba(168, 56, 112, 0.18), transparent 54%),
+      color-mix(in srgb,var(--ya-tone,#ff94be) 4%,#09090e);
+  }
+
+  @media (prefers-color-scheme: light) {
+    html[data-pink-noise-theme]:not(.ym-dark-theme) {
+      color-scheme: light;
+      --pn-back: #fae9f1;
+      --pn-content: #fff7fa;
+      --pn-player: rgba(246, 214, 228, 0.90);
+      --pn-nav: rgba(252, 232, 241, 0.80);
+      --pn-popover: #fff1f7;
+      --pn-accent: var(--ya-tone,#f376a9);
+      --pn-hover: var(--ya-tone,#ff94be);
+      --pn-pressed: #de538c;
+      --pn-ink: #2c0d1e;
+      --pn-accent-text: color-mix(in srgb,var(--ya-tone,#ff94be),black 55%);
+      --pn-current: rgba(243, 118, 169, 0.16);
+      --pn-track-hover: rgba(243, 118, 169, 0.08);
+      --pn-rule: rgba(128, 38, 72, 0.15);
+      --pn-scrim:
+        radial-gradient(ellipse at 76% 8%, rgba(255, 148, 190, 0.28), transparent 58%),
+        linear-gradient(180deg, rgba(250, 233, 241, 0.78), rgba(250, 233, 241, 0.72) 50%, rgba(248, 224, 236, 0.92));
+      --pn-wave-scrim:
+        radial-gradient(ellipse at 72% 40%, rgba(255, 148, 190, 0.28), transparent 62%),
+        linear-gradient(90deg, rgba(250, 233, 241, 0.82), rgba(250, 233, 241, 0.74) 36%, rgba(250, 233, 241, 0.56) 78%, rgba(250, 233, 241, 0.68));
+      --pn-backdrop:
+        radial-gradient(ellipse at 74% 12%, rgba(255, 150, 194, 0.30), transparent 60%),
+        radial-gradient(ellipse at 12% 85%, rgba(243, 118, 169, 0.20), transparent 55%),
+        #fae9f1;
+    }
+  }
+
+  html[data-pink-noise-theme].ym-light-theme,
+  html[data-pink-noise-theme] .ym-light-theme {
+    color-scheme: light;
+    --pn-back: #fae9f1;
+    --pn-content: #fff7fa;
+    --pn-player: rgba(246, 214, 228, 0.90);
+    --pn-nav: rgba(252, 232, 241, 0.80);
+    --pn-popover: #fff1f7;
+    --pn-accent: var(--ya-tone,#f376a9);
+    --pn-hover: var(--ya-tone,#ff94be);
+    --pn-pressed: #de538c;
+    --pn-ink: #2c0d1e;
+    --pn-accent-text: color-mix(in srgb,var(--ya-tone,#ff94be),black 55%);
+    --pn-current: rgba(243, 118, 169, 0.16);
+    --pn-track-hover: rgba(243, 118, 169, 0.08);
+    --pn-rule: rgba(128, 38, 72, 0.15);
+    --pn-scrim:
+      radial-gradient(ellipse at 76% 8%, rgba(255, 148, 190, 0.28), transparent 58%),
+      linear-gradient(180deg, rgba(250, 233, 241, 0.78), rgba(250, 233, 241, 0.72) 50%, rgba(248, 224, 236, 0.92));
+    --pn-wave-scrim:
+      radial-gradient(ellipse at 72% 40%, rgba(255, 148, 190, 0.28), transparent 62%),
+      linear-gradient(90deg, rgba(250, 233, 241, 0.82), rgba(250, 233, 241, 0.74) 36%, rgba(250, 233, 241, 0.56) 78%, rgba(250, 233, 241, 0.68));
+    --pn-backdrop:
+      radial-gradient(ellipse at 74% 12%, rgba(255, 150, 194, 0.30), transparent 60%),
+      radial-gradient(ellipse at 12% 85%, rgba(243, 118, 169, 0.20), transparent 55%),
+      #fae9f1;
+  }
+
+  /* Yandex supplies a theme class on nested surfaces, including dialogs. */
+  html[data-pink-noise-theme],
+  html[data-pink-noise-theme] :is(.ym-light-theme, .ym-dark-theme) {
+    --ym-layout-background-color: transparent;
+    --ym-background-color-primary-enabled-basic: var(--pn-back);
+    --ym-background-color-primary-enabled-content: var(--pn-content);
+    --ym-background-color-primary-enabled-player: var(--pn-player);
+    --ym-background-color-primary-enabled-popover: var(--pn-popover);
+    --ym-controls-color-primary-default-enabled: var(--pn-accent);
+    --ym-controls-color-primary-default-hovered: var(--pn-hover);
+    --ym-controls-color-primary-default-pressed: var(--pn-pressed);
+    --ym-controls-color-primary-default-focused_stroke: var(--pn-accent-text);
+    --ym-controls-color-primary-on_default-enabled: var(--pn-ink);
+    --ym-controls-color-primary-text-hovered: var(--pn-accent-text);
+    --ym-surface-color-primary-enabled-list: var(--pn-current);
+    accent-color: var(--pn-accent);
+    scrollbar-color: rgba(255, 148, 190, 0.35) transparent;
+  }
+
+  html[data-pink-noise-theme] {
+    background-color: var(--pn-back) !important;
+  }
+
+  html[data-pink-noise-theme] body {
+    isolation: isolate;
+    background-color: transparent !important;
+  }
+
+  html[data-pink-noise-theme] ::selection {
+    background: color-mix(in srgb,var(--ya-tone,#ff9fc5) 36%, transparent);
+    color: #fff6fa;
+  }
+
+  /* Ambient fixed rose-noise background for standard pages. */
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"] {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--pn-backdrop);
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] #pn-atmosphere[data-pn-owned="atmosphere"]::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background-image: var(--pn-cover, none), var(--pn-cover-fallback, none);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    filter: blur(28px) saturate(1.22);
+    opacity: 0.44;
+  }
+
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--pn-scrim);
+  }
+
+  /* Keep Yandex shell roots transparent so the pink backdrop stays visible. */
+  html[data-pink-noise-theme] :is(
+    #__next,
+    [class*="CommonLayout_root__"],
+    [class*="DefaultLayout_root__"],
+    [class*="DefaultLayout_rootNewVibe__"],
+    [class*="DefaultLayout_rootNewWave__"],
+    [class*="Content_root__"],
+    [class*="Content_main__"],
+    [class*="SearchPage_root__"]
+  ) {
+    --ym-layout-background-color: transparent;
+    background-color: transparent !important;
+  }
+
+  /* My Wave surface: tinted pink veil + optional blurred track artwork. */
+  html[data-pink-noise-theme] [data-pink-noise-wave-shell="on"] {
+    background-color: var(--pn-back) !important;
+    background-image: var(--pn-backdrop) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-wave-shell="on"] {
+    background-image: var(--pn-wave-scrim), var(--pn-cover, none), var(--pn-cover-fallback, none) !important;
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-wave-shell="on"][data-pink-noise-art-blur="on"] {
+    isolation: isolate;
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-wave-shell="on"][data-pink-noise-art-blur="on"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: inset(0);
+    background-color: var(--pn-back);
+    background-image: var(--pn-wave-scrim), var(--pn-cover, none), var(--pn-cover-fallback, none);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(26px) saturate(1.24);
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-wave-shell="on"][data-pink-noise-art-blur="on"][data-pink-noise-art-blur-position="fixed"]::before {
+    position: fixed;
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-wave-shell="on"],
+  html[data-pink-noise-theme] [data-pink-noise-wave="on"] {
+    --vibe-gradient-stop-0: transparent !important;
+    --vibe-gradient-stop-1: transparent !important;
+    --vibe-gradient-stop-2: transparent !important;
+    --vibe-gradient-stop-3: transparent !important;
+    --vibe-gradient-stop-4: transparent !important;
+    --vibe-gradient-stop-5: transparent !important;
+    --vibe-gradient-stop-6: transparent !important;
+    --vibe-gradient-stop-7: transparent !important;
+    --vibe-gradient-stop-8: transparent !important;
+    --vibe-gradient-stop-9: transparent !important;
+    --vibe-gradient-stop-10: transparent !important;
+    --vibe-gradient-stop-11: transparent !important;
+    --vibe-gradient-stop-12: transparent !important;
+    --vibe-gradient-stop-13: transparent !important;
+    --vibe-gradient-stop-14: transparent !important;
+    --vibe-gradient-stop-15: transparent !important;
+    --vibe-gradient-stop-16: transparent !important;
+    --vibe-gradient-stop-17: transparent !important;
+    --vibe-gradient-stop-18: transparent !important;
+    --vibe-gradient-stop-19: transparent !important;
+    --vibe-gradient-stop-20: transparent !important;
+  }
+
+  html[data-pink-noise-theme] :is([data-pink-noise-wave="on"], [data-pink-noise-wave-shell="on"]) [data-pink-noise-wave-decoration="hidden"] {
+    opacity: 0 !important;
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-wave-shell="on"] :is(
+    [data-pink-noise-wave="on"],
+    [class*="MainPage_root__"],
+    [class*="MainPage_content__"],
+    [class*="MainPage_vibeWidgetContainer__"],
+    [class*="MainPage_vibe__"],
+    [class*="CommonLayout_content__"],
+    [class*="VibePage_content__"]
+  ):not([data-pink-noise-wave-shell="on"]) {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-wave="on"] :is(
+    [class*="VibePage_entityMetaBody__"],
+    [class*="VibePlayerbarTimecodeContent_trackName__"],
+    [class*="VibePlayerbarTrackName_trackNameText__"],
+    [class*="VibePlayerbarMeta_trackNameText__"],
+    [class*="VibePlayerbarMeta_author"]
+  ) {
+    text-shadow: 0 1px 6px rgba(18, 7, 15, 0.55);
+  }
+
+  /* Fullscreen player: rich plum-rose veil over blurred cover + soft lyric fade. */
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] {
+    --ym-controls-color-primary-default-enabled: var(--ya-tone,#ff94be);
+    --ym-controls-color-primary-default-focused_stroke: color-mix(in srgb,var(--ya-tone,#ff94be),white 25%);
+    --pn-fullscreen-scrim:
+      radial-gradient(ellipse at 38% 42%, color-mix(in srgb,var(--ya-tone,#ff9fc5) 22%, transparent), transparent 56%),
+      linear-gradient(120deg, rgba(19, 8, 16, 0.68), rgba(22, 10, 18, 0.52) 45%, rgba(16, 7, 13, 0.78));
+    background-color: #160a13 !important;
+    background-image: var(--pn-fullscreen-scrim) !important;
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-fullscreen="on"] {
+    background-color: #160a13 !important;
+    background-image: var(--pn-fullscreen-scrim), var(--pn-cover, none), var(--pn-cover-fallback, none) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important;
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-fullscreen="on"][data-pink-noise-art-blur="on"] {
+    isolation: isolate;
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-fullscreen="on"][data-pink-noise-art-blur="on"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: inset(0);
+    background-color: #160a13;
+    background-image: var(--pn-fullscreen-scrim), var(--pn-cover, none), var(--pn-cover-fallback, none);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    filter: blur(28px) saturate(1.24);
+  }
+
+  html[data-pink-noise-theme][data-pink-noise-has-cover="on"] [data-pink-noise-fullscreen="on"][data-pink-noise-art-blur="on"][data-pink-noise-art-blur-position="fixed"]::before {
+    position: fixed;
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="FullscreenPlayerDesktopPoster_cover__"] {
+    box-shadow: 0 18px 48px rgba(15, 5, 12, 0.56), 0 0 34px color-mix(in srgb,var(--ya-tone,#ff9fc5) 24%, transparent);
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="FullscreenPlayerDesktopContent_title__"] {
+    color: #fff6fa !important;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="FullscreenPlayerDesktopContent_artists__"] {
+    color: rgba(255, 214, 232, 0.86) !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="SyncLyrics_content__"]::before,
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="SyncLyrics_content__"]::after {
+    background: transparent !important;
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="SyncLyricsScroller_root__"] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%);
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="SyncLyricsLine_root__"] {
+    color: #f9e6ef !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
+  }
+
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="SyncLyricsScroller_line_active__"] [class*="SyncLyricsLine_root__"],
+  html[data-pink-noise-theme] [data-pink-noise-fullscreen="on"] [class*="SyncLyricsScroller_line_active__"][class*="SyncLyricsLine_root__"] {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 26px color-mix(in srgb,var(--ya-tone,#ff9fc5) 52%, transparent);
+  }
+
+  /* Navbar & player bar in translucent pink glass. */
+  html[data-pink-noise-theme] :is(
+    [class*="DefaultLayout_navbar__"],
+    [class*="NavbarDesktop_root__"],
+    [class*="CommonLayout_desktopNavbarContainer__"]
+  ) {
+    background-color: var(--pn-nav) !important;
+    background-image: linear-gradient(155deg, color-mix(in srgb,var(--ya-tone,#ff9fc5) 12%, transparent), transparent 55%) !important;
+    border-color: var(--pn-rule) !important;
+  }
+
+  html[data-pink-noise-theme] :is(
+    [data-test-id="PLAYERBAR_DESKTOP"],
+    [class*="PlayerBarDesktopWithBackgroundProgressBar_player__"],
+    [class*="PlayerBarDesktop_root__"]
+  ) {
+    background-color: var(--pn-player) !important;
+    border-color: var(--pn-rule) !important;
+    box-shadow: inset 0 1px var(--pn-rule);
+  }
+
+  html[data-pink-noise-theme] [class*="CommonTrack_root__"]:not([class*="CommonTrack_root_disabled__"]):hover {
+    background-color: var(--pn-track-hover) !important;
+  }
+
+  html[data-pink-noise-theme] [class*="CommonTrack_root_current__"]:not([class*="_disabled__"]) {
+    background-color: var(--pn-current) !important;
+    box-shadow: inset 2px 0 var(--pn-accent);
+  }
+
+  html[data-pink-noise-theme] [class*="Navbar_root__"] a[aria-current="page"] {
+    color: var(--pn-accent-text) !important;
+  }
+
+  /* Smooth desktop rounded corners matching the soft rose aesthetic. */
+  @media (min-width: 800px) {
+    html[data-pink-noise-theme] :is(
+      [class*="CommonLayout_desktopNavbarContainer__"],
+      [class*="DefaultLayout_navbar__"],
+      [class*="NavbarDesktop_root__"],
+      [class*="CommonLayout_content__"]
+    ),
+    html[data-pink-noise-theme] [class*="CommonLayout_desktopNavbarContainer__"] [class*="Navbar_root__"] {
+      border-radius: 22px !important;
+    }
+
+    html[data-pink-noise-theme] :is(
+      [class*="CommonLayout_compositePlayerBar__"],
+      [data-test-id="PLAYERBAR_DESKTOP"],
+      [class*="PlayerBarDesktop_root__"],
+      [class*="PlayerBarDesktopWithBackgroundProgressBar_root__"],
+      [class*="PlayerBarDesktopWithBackgroundProgressBar_playerBar__"],
+      [class*="PlayerBarDesktopWithBackgroundProgressBar_player__"],
+      [class*="BarBelow_root__"],
+      [class*="UserProfile_dialog_desktop__"],
+      [class*="WordsCard_root__"]
+    ):not([class*="_round__"]):not([class*="_circle__"]):not([class*="PlayerBarDesktopWithBackgroundProgressBar_root_interactive__"]):not([class*="BarBelow_root_productWithoutRecommendation__"]) {
+      border-radius: 20px !important;
+    }
+
+    html[data-pink-noise-theme] :is(
+      [class*="HorizontalCardContainer_root__"],
+      [class*="EntityCard_root__"],
+      [class*="NewReleaseCard_paperLink__"]
+    ):not([class*="_round__"]):not([class*="_circle__"]) {
+      border-radius: 16px !important;
+    }
+
+    html[data-pink-noise-theme] :is(
+      [class*="AlbumCard_image__"],
+      [class*="AlbumCard_cover__"],
+      [class*="AlbumCover_cover__"],
+      [class*="MixCard_cover__"],
+      [class*="MixesGridMixCard_cover__"],
+      [class*="NewReleaseCard_image__"],
+      [class*="ConcertCardWithImage_cover__"],
+      [class*="VibeCardView_cover_square__"],
+      [class*="VibePage_albumCover__"],
+      [data-test-id="VIBE_ALBUM_COVER"],
+      [data-testid="VIBE_ALBUM_COVER"]
+    ):not([class*="_round__"]):not([class*="_circle__"]) {
+      border-radius: 14px !important;
+    }
+
+    html[data-pink-noise-theme] :is(
+      [class*="FullscreenPlayerDesktopPoster_root__"],
+      [class*="FullscreenPlayerDesktopPoster_cover__"]
+    ) {
+      border-radius: 20px !important;
+    }
+
+    html[data-pink-noise-theme] :is(
+      [class*="CommonTrack_root__"],
+      [class*="ArtistsMenu_menuItem__"],
+      [class*="VibeContextButton_menuItem__"],
+      [class*="EditContentModal_input__"],
+      [class*="WordsCardPopoverDesktop_actionItem__"]
+    ):not([class*="_round__"]):not([class*="_circle__"]) {
+      border-radius: 12px !important;
+    }
+
+    html[data-pink-noise-theme] :is(
+      [class*="ArtistsMenu_root__"],
+      [class*="AboutAppModal_modalContent__"],
+      [class*="ArtistAboutModal_modalContent__"],
+      [class*="TrackModal_modalContent__"],
+      [class*="EditContentModal_modalContent__"],
+      [class*="TrackLyricsModal_content__"],
+      [class*="TrackAboutModalDesktop_content__"],
+      [class*="VibeSettingsModal_modalContent__"],
+      [class*="QualitySettingsModal_modalContent__"],
+      [class*="NavbarDesktop_bestRecommendationsModalContent__"],
+      [class*="WordsCard_popoverContent__"],
+      [class*="ContextMenuAddTracksToPlaylistItem_playlistList__"],
+      [class*="ContextMenuPlaylistsList_listPlaylist__"]
+    ) {
+      border-radius: 20px !important;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"],
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"]::before,
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"]::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-pink-noise-theme] {
+    background-color: Canvas !important;
+  }
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"] {
+    background: Canvas;
+  }
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"]::before,
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"]::after {
+    content: none;
+  }
+}
+
+a[data-ya-version]::after {
+  content:"ORIGINAL"; display:inline-block; margin-inline-start:6px; padding:2px 5px;
+  color:#1b1420; background:var(--ya-tone,#ff9fc5); font:700 9px/1.15 system-ui;
+  letter-spacing:.03em; border-radius:4px; vertical-align:middle; pointer-events:none;
+}
+html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"] {
+  filter:brightness(calc(1 - var(--ya-shade,0)));
+}
+
+html[data-ya-focus] :is([class*="Recommendations_root__"], [class*="RecommendedTracks_root__"],
+  [data-test-id="RECOMMENDATIONS"], [class*="BestRecommendations_root__"]) { display:none !important }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-pink-noise-theme] #pn-atmosphere[data-pn-owned="atmosphere"]::before {
+    animation: ya-cover-drift 28s ease-in-out alternate infinite;
+  }
+  @keyframes ya-cover-drift { from {scale:1} to {scale:1.07} }
+}

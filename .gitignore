@@ -1,0 +1,8 @@
+*.zip
+YaUnmute-*/
+/*.png
+!library.png
+!popup.png
+!studio.png
+!float.png
+!mixer.png

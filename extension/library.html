@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фонотека · YaUnmute</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="vault.js"></script>
+  <script defer src="sound.js"></script>
+  <script src="stream.js" defer></script>
+  <script defer src="save-track.js"></script>
+  <script src="library.js" defer></script>
+  <script defer src="palette.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="stats.js"></script>
+  <script defer src="collection.js"></script>
+  <script defer src="backup.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wordmark"><img src="icons/48.png" width="32" height="32" alt="">YaUnmute</div>
+    <a class="site-link" href="https://music.yandex.ru/" target="_blank" rel="noopener noreferrer">Яндекс Музыка <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <aside aria-label="YaUnmute by lilpitsaq" class="sleeve">
+      <div class="artwork" aria-hidden="true">
+        <div id="wave"></div>
+        <div class="cover-type">Ya<br><em>Unmute</em></div>
+        <div class="signature">by lilpitsaq</div>
+      </div>
+      <section class="stats">
+        <h2>Запуски в YaUnmute</h2>
+        <div id="totals"></div>
+        <small>Фонотека и восстановленные треки на сайте</small>
+        <div class="vault-actions">
+          <button id="shareCard">Сохранить карточку</button>
+          <button id="backup">Настройки</button>
+        </div>
+        <dialog id="backupDialog">
+          <h2>Копия настроек</h2>
+          <p>Палитра, оформление, звук и положение YaIsland. Музыка и история хранятся отдельно.</p>
+          <button id="exportSettings">Скачать JSON</button>
+          <button id="importSettings">Загрузить JSON</button>
+          <input id="settingsFile" type="file" accept=".json" hidden>
+          <p id="backupStatus" role="status"></p>
+          <button class="cancel">Готово</button>
+        </dialog>
+      </section>
+    </aside>
+    <section class="library" aria-labelledby="heading">
+      <h1 id="heading">Фонотека</h1>
+      <div class="vault-actions">
+        <select id="lists" aria-label="Мои плейлисты"><option value="">Мои плейлисты</option></select>
+        <button id="createList">＋ Плейлист</button>
+        <button id="import">↑ MP3</button>
+        <button id="removeList" hidden>Удалить плейлист</button>
+      </div>
+      <dialog id="importBox">
+        <form id="importForm">
+          <h2>Добавить MP3</h2>
+          <input required type="file" id="file" accept=".mp3,audio/mpeg" aria-label="Файл MP3">
+          <label>Название<input id="trackTitle" required maxlength="160"></label>
+          <label>Исполнитель<input id="performer" maxlength="160"></label>
+          <label>Привязать к Яндекс Музыке<input id="linkId" pattern="[0-9]{1,14}" placeholder="ID трека, необязательно"></label>
+          <small>Без ID файл доступен только в фонотеке. С ID расширение сможет передавать MP3 странице Музыки для замены трека. До 32 МБ.</small>
+          <p role="status"></p>
+          <button type="button" class="cancel">Отмена</button>
+          <button type="submit">Добавить</button>
+        </form>
+      </dialog>
+      <dialog id="pickList">
+        <h2>Мои плейлисты</h2>
+        <div id="listChoices"></div>
+        <form id="newList"><input aria-label="Название плейлиста" required maxlength="60" placeholder="Название плейлиста"><button>Создать</button></form>
+        <p role="status"></p>
+        <button type="button" class="cancel">Готово</button>
+      </dialog>
+      <form class="search" role="search">
+        <span class="magnifier" aria-hidden="true"></span>
+        <input id="query" type="search" maxlength="160" placeholder="Трек, исполнитель или ID   /" aria-label="Трек, исполнитель или ID" autocomplete="off">
+      </form>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Раздел фонотеки">
+          <button type="button" class="filter" data-scope="all" aria-pressed="true">Все треки</button>
+          <button type="button" class="filter" data-scope="restored" aria-pressed="false">Восстановленные</button>
+          <button type="button" class="filter" data-scope="favorites" aria-pressed="false">Избранное</button>
+          <button type="button" class="filter" data-scope="files" aria-pressed="false">Мои MP3</button>
+          <button type="button" class="filter" data-scope="new" aria-pressed="false">Новые</button>
+          <button type="button" class="filter" data-scope="history" aria-pressed="false">История</button>
+        </div>
+        <button type="button" id="refresh" title="Обновить каталог" aria-label="Обновить каталог"><span aria-hidden="true">↻</span></button>
+      </div>
+      <p class="count" id="count" role="status">Загружаем каталог…</p>
+      <p class="notice" id="notice" hidden></p>
+      <div id="empty" class="empty" hidden><p id="empty-text"></p><button id="enable" type="button" hidden>Включить расширение</button></div>
+      <ul class="tracks" id="tracks" aria-label="Треки"></ul>
+      <button type="button" id="more" hidden>Показать ещё</button>
+    </section>
+  </main>
+  <section class="transport" id="transport" aria-label="Плеер фонотеки" hidden>
+    <div class="transport-inner">
+      <div class="now"><strong id="playing-title"></strong><span id="playing-artist"></span><span id="play-state" role="status"></span></div>
+      <div class="skip">
+        <button type="button" id="previous" aria-label="Предыдущий трек" title="Предыдущий трек">❙◀</button>
+        <button type="button" id="next" aria-label="Следующий трек" title="Следующий трек">▶❙</button>
+      </div>
+      <audio id="audio" controls preload="metadata" hidden></audio>
+      <button type="button" id="stop" aria-label="Закрыть плеер" title="Закрыть плеер">×</button>
+    </div>
+  </section>
+</body>
+</html>

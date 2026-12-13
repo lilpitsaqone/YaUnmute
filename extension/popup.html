@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YaUnmute · by lilpitsaq</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+  <script src="appearance.js" defer></script>
+  <script defer src="palette.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="mixer.js"></script>
+  <script defer src="connect.js"></script>
+</head>
+<body>
+  <header class="sleeve">
+    <img class="emblem" alt="" src="icons/128.png">
+    <div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sleeve-text">
+      <p class="platform">Для Яндекс Музыки</p>
+      <h1>YaUnmute</h1>
+      <p class="signature" lang="en">by lilpitsaq</p>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Разделы">
+    <button aria-pressed="true" data-page="music">Музыка</button>
+    <button aria-pressed="false" data-page="mixer">Звук</button>
+    <button aria-pressed="false" data-page="studio">YaStudio</button>
+  </nav>
+  <main>
+    <section id="music">
+    <form class="quick-search" action="library.html" method="get" target="_blank" rel="noopener" role="search">
+      <input type="search" name="q" maxlength="160" placeholder="Трек, исполнитель или ID" aria-label="Поиск в фонотеке">
+      <button type="submit">Найти</button>
+    </form>
+    <div id="suggestions" aria-live="polite" hidden></div>
+    <nav class="catalog-actions" aria-label="Фонотека">
+      <a class="open-library" href="library.html" target="_blank" rel="noopener">Все треки</a>
+      <a class="open-library" href="library.html?scope=restored" target="_blank" rel="noopener">Восстановленные</a>
+    </nav>
+    <label class="setting" for="playback">
+      <span class="setting-text">
+        <strong>Версии без цензуры</strong>
+        <span id="playback-hint">Подменять трек, если есть оригинал</span>
+      </span>
+      <input id="playback" class="switch" type="checkbox" role="switch" aria-describedby="playback-hint" aria-label="Версии без цензуры" disabled>
+    </label>
+    <nav class="personal">
+      <a href="library.html?scope=favorites" target="_blank" rel="noopener">♡ Избранное</a>
+      <a href="library.html?scope=history" target="_blank" rel="noopener">◷ История</a>
+    </nav>
+    </section>
+    <section id="mixer" hidden>
+      <div class="routing">
+        <button id="connectAudio" disabled>Подключить звук вкладки</button>
+        <div class="signal-line"><span role="status" id="routeState">Поиск Яндекс Музыки…</span><meter id="level" max="255" value="0" hidden></meter></div>
+      </div>
+      <div class="appearance">
+        <label>Эквалайзер <select id="preset"></select></label>
+        <div id="bands"></div>
+        <label>Эффект <select id="effect">
+          <option value="normal">Обычный</option><option value="slow">Slowed + Reverb</option>
+          <option value="fast">Speed Up</option><option value="manual">Свой</option>
+        </select></label>
+        <label>Скорость <output id="rateValue"></output><input id="rate" type="range" min="0.6" max="1.6" step=".05"></label>
+        <label>Реверберация <input id="wet" type="range" min="0" max=".9" step=".05"></label>
+        <label>Сжатие громких пиков <input id="compress" type="checkbox"></label>
+        <label>Переход в фонотеке <select id="fade"><option value="0">Выкл.</option><option value="2">2 с</option><option value="5">5 с</option></select></label>
+        <label>Таймер сна <select id="sleep"><option value="0">Выкл.</option><option value="15">15 мин</option><option value="30">30 мин</option><option value="60">1 час</option></select></label>
+        <button id="resetSound">Сбросить звук</button>
+        <p>В фонотеке и панели YaUnmute звук обрабатывается автоматически. Переход между треками доступен в фонотеке.</p>
+      </div>
+    </section>
+    <section id="studio" hidden>
+    <div class="sample"><span>♫</span><strong>YaIsland</strong><span>Ⅱ</span></div>
+    <fieldset id="palettes"><legend>Палитра</legend></fieldset>
+    <div class="appearance">
+      <label>Свой цвет <input type="color" id="palette" value="#ff9fc5"></label>
+      <label>Скругление <input type="range" min="0" max="26" id="corner" value="22"></label>
+      <label>Затемнение фона <input type="range" min="0" max="75" id="shade" value="0"></label>
+    </div>
+    <details class="appearance">
+      <summary>Настроить YaIsland</summary>
+      <label>Тема <select id="widgetMode"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="auto">Системная</option></select></label>
+      <label>Цвет акцента <input type="color" id="widgetColor" value="#ffa6c8"></label>
+      <label>Свечение <input type="range" min="0" max="30" id="widgetGlow" value="8"></label>
+      <label>Только значок <input type="checkbox" id="widgetMini"></label>
+      <label>Ширина <input id="islandWidth" type="range" min="250" max="440" value="310"></label>
+      <label>Прозрачность <input id="islandAlpha" type="range" min="0" max="60" value="0"></label>
+      <label>Сворачивать через 8 секунд <input id="islandIdle" type="checkbox"></label>
+      <label>Цвет обложки <input id="coverTint" type="checkbox"></label>
+      <label>Скрыть рекомендации <input id="focusMode" type="checkbox"></label>
+      <button type="button" id="resetPosition">Вернуть в правый нижний угол</button>
+      <p role="status" id="widgetNote">Перетащите кнопку мышью или пальцем.</p>
+    </details>
+    <label class="setting" for="theme">
+      <span class="setting-text">
+        <strong>Тема сайта</strong>
+        <span id="theme-hint">Применять палитру в Яндекс Музыке</span>
+      </span>
+      <input id="theme" class="switch" type="checkbox" role="switch" aria-label="Тема сайта" aria-describedby="theme-hint" checked disabled>
+    </label>
+    <label class="setting" for="cover">
+      <span class="setting-text">
+        <strong>Фон из обложки</strong>
+        <span id="cover-hint">Моя волна и плеер</span>
+      </span>
+      <input id="cover" class="switch" type="checkbox" role="switch" aria-label="Фон из обложки" aria-describedby="cover-hint" checked disabled>
+    </label>
+    </section>
+    <section class="catalog" aria-label="Состояние каталога">
+      <div class="catalog-top">
+        <div>
+          <h2>Каталог треков</h2>
+          <p id="catalog-state" role="status">Загрузка…</p>
+        </div>
+        <button id="refresh" type="button" aria-label="Обновить каталог" title="Обновить каталог" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 5v5h-5"/><path d="M19.2 9a7.5 7.5 0 1 0 .1 5.7"/>
+          </svg>
+        </button>
+      </div>
+      <a id="radar" href="library.html?scope=new" rel="noopener" target="_blank" hidden></a>
+      <p id="catalog-note" class="notice" role="status" hidden></p>
+      <button id="open-site" class="open-site" type="button" disabled>Открыть на Яндекс Музыке</button>
+    </section>
+  </main>
+</body>
+</html>
